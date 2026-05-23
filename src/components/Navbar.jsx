@@ -18,7 +18,7 @@ function Navbar() {
           <img
             src={logotipo}
             alt="CIVRA"
-            className="h-10 w-auto"
+            className="h-5 w-auto"
           />
 
           {/* Desktop Menu */}

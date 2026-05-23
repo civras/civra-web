@@ -55,13 +55,16 @@ function Hero() {
           transition={{ delay: 0.6 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-<button className="bg-[#2563FF] hover:bg-blue-500 transition-all duration-300 px-8 py-4 rounded-2xl font-semibold shadow-[0_0_30px_rgba(37,99,255,0.35)] hover:scale-105">
-  Ver proyectos
-</button>
-
+          <a href="#projects">
+            <button className="bg-[#2563FF] hover:bg-blue-500 transition-all duration-300 px-8 py-4 rounded-2xl font-semibold shadow-[0_0_30px_rgba(37,99,255,0.35)] hover:scale-105">
+              Ver proyectos
+            </button>
+          </a>
+<a href="#contact">
 <button className="border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 px-8 py-4 rounded-2xl font-semibold hover:scale-105">
   Contactar
 </button>
+</a>
         </motion.div>
 
       </div>
