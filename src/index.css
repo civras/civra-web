@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap');
+
+@import "tailwindcss";
+
+*{
+  font-family: 'Sora', sans-serif;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+body{
+  background: #0E1117;
+}
+
+::-webkit-scrollbar{
+  width: 10px;
+}
+
+::-webkit-scrollbar-track{
+  background: #0E1117;
+}
+
+::-webkit-scrollbar-thumb{
+  background: #2563FF;
+  border-radius: 999px;
+}
