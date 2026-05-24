@@ -36,7 +36,69 @@ function Contact() {
             sistemas personalizados y experiencias tecnológicas
             adaptadas a cada necesidad.
           </p>
+<form
+  action="https://formsubmit.co/contacto@civras.online"
+  method="POST"
+  className="max-w-2xl mx-auto flex flex-col gap-5"
+>
 
+  {/* Disable captcha */}
+  <input
+    type="hidden"
+    name="_captcha"
+    value="false"
+  />
+
+  {/* Subject */}
+  <input
+    type="hidden"
+    name="_subject"
+    value="Nuevo mensaje desde CIVRA"
+  />
+
+  {/* Redirect */}
+  <input
+    type="hidden"
+    name="_next"
+    value="https://civras.online"
+  />
+
+  {/* Nombre */}
+  <input
+    type="text"
+    name="name"
+    placeholder="Tu nombre"
+    required
+    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 outline-none focus:border-[#2563FF] transition"
+  />
+
+  {/* Email */}
+  <input
+    type="email"
+    name="email"
+    placeholder="Tu correo"
+    required
+    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 outline-none focus:border-[#2563FF] transition"
+  />
+
+  {/* Mensaje */}
+  <textarea
+    name="message"
+    placeholder="Cuéntame sobre tu proyecto..."
+    rows="6"
+    required
+    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 outline-none focus:border-[#2563FF] transition resize-none"
+  />
+
+  {/* Botón */}
+  <button
+    type="submit"
+    className="bg-[#2563FF] hover:bg-blue-500 transition-all duration-300 rounded-2xl py-4 font-semibold text-lg shadow-[0_0_30px_rgba(37,99,255,0.35)]"
+  >
+    Enviar mensaje
+  </button>
+<br></br>
+</form>
           {/* CONTACT OPTIONS */}
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
 
