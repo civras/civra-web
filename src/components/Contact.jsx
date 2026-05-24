@@ -1,10 +1,51 @@
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import {
-  Mail,
-  MessageCircle,
-} from "lucide-react";
+import emailjs from "@emailjs/browser";
 
 function Contact() {
+
+  const form = useRef();
+
+  const [sending, setSending] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const sendEmail = (e) => {
+
+    e.preventDefault();
+
+    setSending(true);
+
+    emailjs
+      .sendForm(
+        "service_euyxo7h",
+        "template_zzxbuit",
+        form.current,
+        "ZbjXX_fa12tDPpNCZ"
+      )
+      .then(
+        () => {
+
+          setSending(false);
+          setSuccess(true);
+
+          form.current.reset();
+
+          setTimeout(() => {
+            setSuccess(false);
+          }, 4000);
+
+        },
+        (error) => {
+
+          setSending(false);
+
+          console.log(error.text);
+
+          alert("Ocurrió un error al enviar el mensaje.");
+
+        }
+      );
+  };
 
   return (
     <section
@@ -36,123 +77,58 @@ function Contact() {
             sistemas personalizados y experiencias tecnológicas
             adaptadas a cada necesidad.
           </p>
-<form
-  action="https://formsubmit.co/contacto@civras.online"
-  method="POST"
-  className="max-w-2xl mx-auto flex flex-col gap-5"
->
 
-  {/* Disable captcha */}
-  <input
-    type="hidden"
-    name="_captcha"
-    value="false"
-  />
+          {/* FORM */}
+          <form
+            ref={form}
+            onSubmit={sendEmail}
+            className="max-w-2xl mx-auto flex flex-col gap-5"
+          >
 
-  {/* Subject */}
-  <input
-    type="hidden"
-    name="_subject"
-    value="Nuevo mensaje desde CIVRA"
-  />
+            {/* Nombre */}
+            <input
+              type="text"
+              name="name"
+              placeholder="Tu nombre"
+              required
+              className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 outline-none focus:border-[#2563FF] transition"
+            />
 
-  {/* Redirect */}
-  <input
-    type="hidden"
-    name="_next"
-    value="https://civras.online"
-  />
+            {/* Email */}
+            <input
+              type="email"
+              name="email"
+              placeholder="Tu correo"
+              required
+              className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 outline-none focus:border-[#2563FF] transition"
+            />
 
-  {/* Nombre */}
-  <input
-    type="text"
-    name="name"
-    placeholder="Tu nombre"
-    required
-    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 outline-none focus:border-[#2563FF] transition"
-  />
+            {/* Mensaje */}
+            <textarea
+              name="message"
+              placeholder="Cuéntame sobre tu proyecto..."
+              rows="6"
+              required
+              className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 outline-none focus:border-[#2563FF] transition resize-none"
+            />
 
-  {/* Email */}
-  <input
-    type="email"
-    name="email"
-    placeholder="Tu correo"
-    required
-    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 outline-none focus:border-[#2563FF] transition"
-  />
-
-  {/* Mensaje */}
-  <textarea
-    name="message"
-    placeholder="Cuéntame sobre tu proyecto..."
-    rows="6"
-    required
-    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 outline-none focus:border-[#2563FF] transition resize-none"
-  />
-
-  {/* Botón */}
-  <button
-    type="submit"
-    className="bg-[#2563FF] hover:bg-blue-500 transition-all duration-300 rounded-2xl py-4 font-semibold text-lg shadow-[0_0_30px_rgba(37,99,255,0.35)]"
-  >
-    Enviar mensaje
-  </button>
-<br></br>
-</form>
-          {/* CONTACT OPTIONS */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-
-            {/* EMAIL */}
-            <a
-              href="mailto:contacto@civras.online"
-              className="group w-full md:w-auto flex items-center justify-center gap-4 px-8 py-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#2563FF]/40 hover:bg-white/[0.06] transition-all duration-300"
+            {/* Button */}
+            <button
+              type="submit"
+              disabled={sending}
+              className="bg-[#2563FF] hover:bg-blue-500 transition-all duration-300 rounded-2xl py-4 font-semibold text-lg shadow-[0_0_30px_rgba(37,99,255,0.35)] disabled:opacity-60"
             >
+              {sending ? "Enviando..." : "Enviar mensaje"}
+            </button>
 
-              <div className="p-3 rounded-xl bg-[#2563FF]/15 text-[#2563FF]">
-                <Mail />
-              </div>
+            {/* Success */}
+            {success && (
+              <p className="text-green-400 font-medium mt-2">
+                Mensaje enviado correctamente 🚀
+              </p>
+            )}
 
-              <div className="text-left">
-
-                <p className="text-sm text-gray-500">
-                  Correo
-                </p>
-
-                <p className="font-medium">
-                  contacto@civras.online
-                </p>
-
-              </div>
-
-            </a>
-
-            {/* WHATSAPP */}
-            <a
-              href="https://wa.me/543816659756"
-              target="_blank"
-              rel="noreferrer"
-              className="group w-full md:w-auto flex items-center justify-center gap-4 px-8 py-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#2563FF]/40 hover:bg-white/[0.06] transition-all duration-300"
-            >
-
-              <div className="p-3 rounded-xl bg-[#2563FF]/15 text-[#2563FF]">
-                <MessageCircle />
-              </div>
-
-              <div className="text-left">
-
-                <p className="text-sm text-gray-500">
-                  WhatsApp
-                </p>
-
-                <p className="font-medium">
-                  Contactar ahora
-                </p>
-
-              </div>
-
-            </a>
-
-          </div>
+          </form>
 
         </div>
 
