@@ -123,9 +123,9 @@ function Contact() {
 
             {/* Success */}
             {success && (
-              <p className="text-green-400 font-medium mt-2">
-                Mensaje enviado correctamente 🚀
-              </p>
+             <p className="text-green-400 font-medium mt-2">
+  Gracias por contactarte. Te responderemos a la brevedad.
+</p>
             )}
 
           </form>
